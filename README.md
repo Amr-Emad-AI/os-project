@@ -8,5 +8,5 @@ os-project/
 ├── style.css
 ├── script.js
 ├── Dockerfile
-├── deployment.yml
+├── deployment.yaml
 └── README.md
