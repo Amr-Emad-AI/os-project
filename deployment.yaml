@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: os-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      label-name: os-app
+  
+  strategy:
+    type: RollingUpdate
+  
+  template:
+    metadata:
+      name: os-pod
+      labels:
+        label-name: os-app
+    spec:
+      containers:
+        - image: amremad236/os
+          name: os-container
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "1"
